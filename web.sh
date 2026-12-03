@@ -5,4 +5,7 @@
 #   ./web.sh --no-open       → не открывать браузер
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-exec python3 -u web/server.py "$@"
+
+PY="${PYTHON:-python3}"
+command -v "$PY" >/dev/null 2>&1 || PY=python
+exec "$PY" -u web/server.py "$@"

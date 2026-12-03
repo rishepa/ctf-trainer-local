@@ -472,14 +472,14 @@ function verifyTab(d) {
     : 'Проверка ещё не запускалась.';
   const cls = st && !st.running ? (st.code === 0 ? 'pass' : 'fail') : '';
   return `<div class="card">
-    <div class="card-head"><span>Локальная проверка</span><span>verify.sh</span></div>
+    <div class="card-head"><span>Локальная проверка</span><span>verify.py</span></div>
     <div class="card-body">
       <p style="color:var(--muted);font-size:13.5px;margin:8px 0 12px">
-        Запускает <code>./verify.sh ${esc(d.id)}</code> — пересчитывает флаг из файлов задания.
+        Запускает <code>python verify.py ${esc(d.id)}</code> — пересчитывает флаг из файлов задания.
         Зелёный результат означает, что флаг воспроизводится, а не только записан в <code>flag.txt</code>.
       </p>
       <button class="btn primary" id="run-verify" type="button" ${st && st.running ? 'disabled' : ''}>
-        ${st && st.running ? 'Идёт проверка…' : 'Запустить verify.sh'}
+        ${st && st.running ? 'Идёт проверка…' : 'Запустить проверку'}
       </button>
       <div class="verify-output ${cls}" id="verify-output">${output}</div>
     </div>

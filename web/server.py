@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Локальный веб-интерфейс CTF-тренажёра.
+r"""Локальный веб-интерфейс CTF-тренажёра.
 
 Запуск:
-    python3 web/server.py            # http://127.0.0.1:8765
+    python3 web/server.py            # Linux / macOS, http://127.0.0.1:8765
+    python web\server.py             # Windows, то же самое
     python3 web/server.py --port 9000 --no-open
 
 Только стандартная библиотека Python — ничего ставить не нужно.
@@ -38,7 +39,7 @@ sys.path.insert(0, str(HERE))
 import markdown as md  # noqa: E402  (локальный модуль)
 
 LOCK = threading.Lock()
-VERIFY_TIMEOUT = 300
+VERIFY_TIMEOUT = 900
 
 _EXTRA_RE = re.compile(r"^(?:solve[^/]*|verify[^/]*|route\.txt)$")
 
@@ -67,14 +68,50 @@ def save_progress(data: dict) -> None:
     tmp.write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    tmp.replace(PROGRESS)
+    # На Windows антивирус может ненадолго удерживать файл — повторяем замену.
+    for attempt in range(5):
+        try:
+            tmp.replace(PROGRESS)
+            return
+        except PermissionError:
+            if attempt == 4:
+                raise
+            time.sleep(0.05)
+
+
+def is_inside(child: Path, parent: Path) -> bool:
+    try:
+        child.relative_to(parent)
+        return True
+    except ValueError:
+        return False
+
+
+def child_env() -> dict:
+    env = os.environ.copy()
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
+    return env
+
+
+def decode_output(data: bytes) -> str:
+    return data.decode("utf-8", "replace")
+
+
+def configure_stdio() -> None:
+    """Чтобы кириллица и эмодзи не роняли консоль Windows."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, OSError, ValueError):
+            pass
 
 
 def challenge_dir(cid: str) -> Path | None:
-    if not cid or "/" in cid or cid.startswith("."):
+    if not cid or "/" in cid or "\\" in cid or cid.startswith("."):
         return None
     d = CH / cid
-    return d if d.is_dir() and str(d.resolve()).startswith(str(CH.resolve())) else None
+    return d if d.is_dir() and is_inside(d.resolve(), CH.resolve()) else None
 
 
 def read_flag(cid: str) -> str:
@@ -372,25 +409,31 @@ class Handler(BaseHTTPRequestHandler):
         cid = str(body.get("id") or "")
         if not challenge_dir(cid):
             return self.error_json("нет такого задания", 404)
-        script = ROOT / "verify.sh"
+        script = ROOT / "verify.py"
         if not script.is_file():
-            return self.error_json("verify.sh не найден", 500)
+            return self.error_json("verify.py не найден", 500)
         started = time.time()
+        creationflags = 0
+        if os.name == "nt":
+            creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
         try:
             proc = subprocess.run(
-                ["bash", str(script), cid],
+                [sys.executable, "-u", str(script), cid],
                 cwd=str(ROOT),
-                capture_output=True,
-                text=True,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
                 timeout=VERIFY_TIMEOUT,
+                env=child_env(),
+                creationflags=creationflags,
             )
-            out = (proc.stdout + proc.stderr).strip()
+            out = (decode_output(proc.stdout) + decode_output(proc.stderr)).strip()
             code = proc.returncode
         except subprocess.TimeoutExpired:
             out = f"⏱ проверка не уложилась в {VERIFY_TIMEOUT} с"
             code = 124
         except OSError as exc:
-            out = f"не удалось запустить verify.sh: {exc}"
+            out = f"не удалось запустить verify.py: {exc}"
             code = 127
         self.json(
             {
@@ -415,7 +458,7 @@ class Handler(BaseHTTPRequestHandler):
     # ---------- файлы ----------
     def serve_static(self, name: str) -> None:
         safe = (STATIC / name).resolve()
-        if not str(safe).startswith(str(STATIC.resolve())) or not safe.is_file():
+        if not is_inside(safe, STATIC.resolve()) or not safe.is_file():
             return self.error_json("not found", 404)
         ctype = mimetypes.guess_type(str(safe))[0] or "application/octet-stream"
         if ctype.startswith("text/") or ctype in {"application/javascript", "application/json"}:
@@ -428,7 +471,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.error_json("нет такого задания", 404)
         base = (d / "files").resolve()
         target = (base / rel).resolve()
-        if not str(target).startswith(str(base) + os.sep) or not target.is_file():
+        if not is_inside(target, base) or not target.is_file():
             return self.error_json("файл не найден", 404)
         self.stream_file(target, inline)
 
@@ -470,6 +513,7 @@ def _urlquote(value: str) -> str:
 
 
 def main() -> int:
+    configure_stdio()
     ap = argparse.ArgumentParser(description="Веб-интерфейс CTF-тренажёра")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
