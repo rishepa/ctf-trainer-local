@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CTF-тренажёр</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238b7bff'/%3E%3Ctext x='32' y='45' font-size='34' font-family='monospace' text-anchor='middle' fill='white'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">⌘</div>
+        <div>
+          <div class="brand-title">CTF‑тренажёр</div>
+          <div class="brand-sub" id="brand-sub">локально · офлайн</div>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-top">
+          <span>Прогресс</span>
+          <span id="progress-text">0 / 0</span>
+        </div>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <div class="progress-events" id="progress-events"></div>
+      </div>
+
+      <div class="filters">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.5 10.9l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+          <input id="search" type="search" placeholder="Поиск задания…  ( / )" autocomplete="off">
+        </div>
+        <div class="chip-row" id="event-chips"></div>
+        <div class="select-row">
+          <select id="category-filter" aria-label="Категория"></select>
+          <select id="status-filter" aria-label="Статус">
+            <option value="all">Все</option>
+            <option value="solved">Решённые</option>
+            <option value="open">Нерешённые</option>
+          </select>
+        </div>
+      </div>
+
+      <nav id="list" aria-label="Список заданий"></nav>
+
+      <div class="sidebar-footer">
+        <button id="about-btn" class="ghost-btn">О тренажёре</button>
+        <button id="reset-btn" class="ghost-btn danger">Сбросить прогресс</button>
+      </div>
+    </aside>
+
+    <div id="overlay"></div>
+
+    <main>
+      <header id="topbar">
+        <button id="menu-btn" class="icon-btn" aria-label="Меню">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        </button>
+        <div class="crumbs" id="crumbs">Выберите задание</div>
+        <div class="top-actions">
+          <span class="kbd-hint">j / k — навигация</span>
+        </div>
+      </header>
+
+      <section id="content">
+        <div class="welcome">
+          <div class="spinner"></div>
+          <p>Загружаю каталог…</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

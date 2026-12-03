@@ -1,0 +1,79 @@
+{
+   "version": 1,
+   "checksum": "",
+   "roots": {
+      "bookmark_bar": {
+         "type": "folder",
+         "name": "Панель закладок",
+         "children": [
+            {
+               "type": "url",
+               "name": "Портал",
+               "url": "https://corp-portal.local/dashboard",
+               "date_added": "13390000000000000",
+               "guid": "b-Портал"
+            },
+            {
+               "type": "url",
+               "name": "Почта",
+               "url": "https://mail.corp-portal.local/u/0/inbox",
+               "date_added": "13390000000000000",
+               "guid": "b-Почта"
+            },
+            {
+               "type": "url",
+               "name": "Календарь",
+               "url": "https://calendar.corp-portal.local/",
+               "date_added": "13390000000000000",
+               "guid": "b-Календар"
+            },
+            {
+               "type": "url",
+               "name": "Диск",
+               "url": "https://drive.google.com/drive/my-drive",
+               "date_added": "13390000000000000",
+               "guid": "b-Диск"
+            },
+            {
+               "type": "url",
+               "name": "backup",
+               "url": "https://dropvault.to/f/7fX2k9#k=suYJjtrnGOyxAE7hGAtfabPodt-fJmOaEAg4_dLxWuo",
+               "date_added": "13390000000000000",
+               "guid": "b-backup"
+            }
+         ]
+      },
+      "other": {
+         "type": "folder",
+         "name": "Другие закладки",
+         "children": [
+            {
+               "type": "url",
+               "name": "vac",
+               "url": "https://dropvault.to/f/aa11bb#k=cJ1Seck0RgQuQg_n-j1mZKHDR2DaWzKda4j_WrzaOg",
+               "date_added": "13390000000000000",
+               "guid": "b-vac"
+            },
+            {
+               "type": "url",
+               "name": "7zip",
+               "url": "https://www.7-zip.org/download.html",
+               "date_added": "13390000000000000",
+               "guid": "b-7zip"
+            },
+            {
+               "type": "url",
+               "name": "hh",
+               "url": "https://hh.ru/",
+               "date_added": "13390000000000000",
+               "guid": "b-hh"
+            }
+         ]
+      },
+      "synced": {
+         "type": "folder",
+         "name": "Мобильные закладки",
+         "children": []
+      }
+   }
+}

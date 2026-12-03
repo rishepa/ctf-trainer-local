@@ -1,0 +1,494 @@
+{
+  "$comment": "Каталог CTF-тренажёра: задания, которые можно решать офлайн.",
+  "generated": "2026-11-27",
+  "flag_prefix_warning": "Файлы flag.txt и guide.md — спойлеры. task.md и files/ спойлеров не содержат (кроме files/flag.txt у gis-03-satnet и cyberolymp-02-far-side: они нужны, чтобы сервис отдавал флаг).",
+  "challenges": [
+    {
+      "id": "gis-01-geotoolkit-pro",
+      "title": "GeoToolkit Pro",
+      "event": "GIS CTF",
+      "category": "rev",
+      "points": 100,
+      "flag_format": "GIS{...}",
+      "flag": "GIS{r3v_lcg_x0r_k3yg3n_unp4ck}",
+      "files": [
+        "files/geotoolkit-pro"
+      ],
+      "files_note": "PyInstaller onefile, ELF x86-64, 7.1 MB",
+      "local": true,
+      "verify": "python3 verify.py",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "gis-02-nulllicense",
+      "title": "NullLicense",
+      "event": "GIS CTF",
+      "category": "rev",
+      "points": 200,
+      "flag_format": "GIS{...}",
+      "flag": "GIS{vm_l00p_br4nch_f33db4ck_r3v}",
+      "files": [
+        "files/nulllicense"
+      ],
+      "files_note": "ELF x86-64 stripped, самодельная байткод-VM (65 байт байткода + 34 байта данных)",
+      "local": true,
+      "verify": "python3 solve.py; ключ принимается ./files/nulllicense",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "gis-03-satnet",
+      "title": "SatNet",
+      "event": "GIS CTF",
+      "category": "rev/crypto",
+      "points": 300,
+      "flag_format": "GIS{...}",
+      "flag": "GIS{aea70d81936c0878b7e50add557d2f25}",
+      "files": [
+        "files/satnet-validator",
+        "files/flag.txt"
+      ],
+      "files_note": "ELF x86-64 — сам сервис (читает /flag.txt, печатает nonce, принимает токен)",
+      "local": true,
+      "verify": "python3 solve.py (патчит копию бинарника + обход двух стадий XOR/LFSR)",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "gis-04-ledgervault",
+      "title": "LedgerVault",
+      "event": "GIS CTF",
+      "category": "crypto",
+      "points": 100,
+      "flag_format": "GIS{...}",
+      "flag": "GIS{f3rm4t_unwr4ps_th3_v4ult}",
+      "files": [
+        "files/keygen.py",
+        "files/params.txt"
+      ],
+      "files_note": "Исходник store_secret + перехваченные e, n, c, blob",
+      "local": true,
+      "verify": "python3 verify.py",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "gis-05-quickcrypt",
+      "title": "QuickCrypt",
+      "event": "GIS CTF",
+      "category": "crypto",
+      "points": 100,
+      "flag_format": "GIS{...}",
+      "flag": "GIS{h4st4d_br04dc4st_crt_r00t}",
+      "files": [
+        "files/encrypt.py",
+        "files/params.txt"
+      ],
+      "files_note": "4 пары (n_i, c_i), e=3, одинаковый токен",
+      "local": true,
+      "verify": "python3 verify.py",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "gis-06-egresswatch",
+      "title": "EgressWatch",
+      "event": "GIS CTF",
+      "category": "forensic",
+      "points": 100,
+      "flag_format": "GIS{...}",
+      "flag": "GIS{e676648e-6250-4039-949a-90c0e3c4996c}",
+      "files": [
+        "files/egresswatch_export.json"
+      ],
+      "files_note": "JSON-журнал исходящих соединений, 154 KB",
+      "local": true,
+      "verify": "python3 solve.py",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "gis-07-insider-trace",
+      "title": "Insider Trace",
+      "event": "GIS CTF",
+      "category": "forensic",
+      "points": 100,
+      "flag_format": "GIS{...}",
+      "flag": "GIS{c0rr3l4te_br0wser_4rt1f4cts}",
+      "files": [
+        "files/Bookmarks",
+        "files/History",
+        "files/Preferences",
+        "files/README.txt"
+      ],
+      "files_note": "Фрагмент профиля Chrome",
+      "local": true,
+      "verify": "python3 solve.py (History + Bookmarks XOR)",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "gis-08-keylog",
+      "title": "Keylog",
+      "event": "GIS CTF",
+      "category": "forensic",
+      "points": 200,
+      "flag_format": "GIS{...}",
+      "flag": "GIS{h1d_r3p0rt_1d_tr4p}",
+      "files": [
+        "files/keeb.pcap"
+      ],
+      "files_note": "Дамп USB-шины, клавиатура на интерфейсе 1.3.1",
+      "local": true,
+      "verify": "python3 solve.py (tshark → HID-репорты → backspace)",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "gis-09-radio-transmission",
+      "title": "Перехват: радиопередача",
+      "event": "GIS CTF",
+      "category": "forensic",
+      "points": 100,
+      "flag_format": "GIS{...}",
+      "flag": "GIS{4fsk_c4rr13r_d3m0d}",
+      "files": [
+        "files/transmission.wav"
+      ],
+      "files_note": "WAV 44.1 kHz mono: SSTV-кадр, затем AFSK 1500/2300 Гц 100 бод, затем морзе",
+      "local": true,
+      "verify": "python3 solve.py (собственный AFSK/Гёрцель-декодер → base32)",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "cyberolymp-01-secret-vault",
+      "title": "Secret Vault",
+      "event": "CyberOlymp (OlympPSUTI)",
+      "category": "reverse",
+      "points": 500,
+      "flag_format": "flag{}",
+      "flag": "flag{x0r_1s_fun_f0r_k1ds}",
+      "files": [
+        "files/vault"
+      ],
+      "files_note": "ELF x86-64, символы не вырезаны, пароль `h4ck3r_2026_ctf`",
+      "local": true,
+      "verify": "python3 solve.py → запуск vault",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "cyberolymp-02-far-side",
+      "title": "Far Side",
+      "event": "CyberOlymp (OlympPSUTI)",
+      "category": "pwn",
+      "points": 500,
+      "flag_format": "OlympPSUTI{}",
+      "flag": "OlympPSUTI{b3_c4r3ful_w1th_f0rm4t_str1ngs!1}",
+      "files": [
+        "files/farside",
+        "files/Dockerfile",
+        "files/flag.txt"
+      ],
+      "files_note": "ELF x86-64 PIE с debug_info, полный RELRO, без canary; jail-образ pwn.red/jail",
+      "local": true,
+      "verify": "python3 solve.py --target docker (точная libc 2.39 в контейнере)",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "cyberolymp-03-http-att4ck",
+      "title": "HTTP ATT4CK",
+      "event": "CyberOlymp (OlympPSUTI)",
+      "category": "forensic",
+      "points": 500,
+      "flag_format": "psutictf{}",
+      "flag": "psutictf{l0g_b0y_7412}",
+      "files": [
+        "files/access.log"
+      ],
+      "files_note": "Apache access.log, 10.8 MB, 57249 строк",
+      "local": true,
+      "verify": "python3 solve.py / grep+base64",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "liga-01-code-locker",
+      "title": "Кодовый замок",
+      "event": "CTF Liga",
+      "category": "reverse",
+      "points": 864,
+      "flag_format": "flag{...}",
+      "flag": "flag{vm55_delayed_3ac971}",
+      "files": [
+        "files/locker.exe"
+      ],
+      "files_note": "PE32+ x64, MinGW, антиотладка, матрица 55×55 под 12-операционную VM",
+      "local": true,
+      "verify": "printf '<route>' | wine files/locker.exe",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "egore-01-caesar",
+      "title": "Смена караула",
+      "event": "E-Gore CTF",
+      "category": "crypto",
+      "points": 100,
+      "flag_format": "CTF{...}",
+      "flag": "CTF{зимний_рассвет_над_прудом}",
+      "files": [
+        "files/cipher.txt"
+      ],
+      "files_note": "Шифр Цезаря, русский алфавит, 33 буквы",
+      "local": true,
+      "verify": "python3 solve.py",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "egore-02-vigenere",
+      "title": "Три ключа",
+      "event": "E-Gore CTF",
+      "category": "crypto",
+      "points": 200,
+      "flag_format": "CTF{...}",
+      "flag": "CTF{каменный_цветок}",
+      "files": [
+        "files/cipher.txt"
+      ],
+      "files_note": "Шифр Виженера, ключ из 6 букв",
+      "local": true,
+      "verify": "python3 solve.py",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "egore-03-des",
+      "title": "Укороченный DES",
+      "event": "E-Gore CTF",
+      "category": "crypto",
+      "points": 300,
+      "flag_format": "CTF{...}",
+      "flag": "CTF{d35_1s_34sy}",
+      "files": [
+        "files/data.txt"
+      ],
+      "files_note": "C0/D0, DES с 5 раундами",
+      "local": true,
+      "verify": "python3 solve.py",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "egore-04-aes-ecb",
+      "title": "Близнецы",
+      "event": "E-Gore CTF",
+      "category": "crypto",
+      "points": 150,
+      "flag_format": "CTF{...}",
+      "flag": "CTF{7_29476ec968c8598703cd27cf5b7967a3}",
+      "files": [
+        "files/blocks.txt"
+      ],
+      "files_note": "AES-128 ECB, поиск повторяющегося блока",
+      "local": true,
+      "verify": "python3 solve.py",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "solar-01-lockpick",
+      "title": "Локик / Lockpick",
+      "event": "SolarCTF 2026",
+      "category": "reverse / hardware",
+      "points": 100,
+      "flag_format": "SOLARCTF{...}",
+      "flag": "SOLARCTF{5pl1t_l0ck_g0es_brr}",
+      "files": [
+        "files/lockpick.bin"
+      ],
+      "files_note": "bitstream Lattice iCE40-1k, 32 220 байт",
+      "local": true,
+      "verify": "python3 solve.py (iCE40 bitstream + netlist sim)",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "solar-02-zero-report",
+      "title": "Нулевой отчёт / Zero Report",
+      "event": "SolarCTF 2026",
+      "category": "crypto",
+      "points": null,
+      "flag_format": "SOLARCTF{...}",
+      "flag": "SOLARCTF{y0u_h4sh3d_th3_wr0ng_th1ng}",
+      "files": [
+        "files/service.py",
+        "files/pack.py",
+        "solve.py"
+      ],
+      "files_note": "локальный сервис аудита + готовое решение",
+      "local": true,
+      "verify": "python3 service.py solve.py → ACCEPT",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "solar-03-pbx-sabotage",
+      "title": "PBX-саботаж",
+      "event": "SolarCTF 2026",
+      "category": "forensic",
+      "points": null,
+      "flag_format": "SOLARCTF{...}",
+      "flag": "SOLARCTF{v0ip_c4ll_1nt3rc3pt3d}",
+      "files": [
+        "files/pbx_capture.pcapng",
+        "files/node_report.dat"
+      ],
+      "files_note": "дамп SIP/RTP/TFTP/HTTP/SMTP, 19 МБ",
+      "local": true,
+      "verify": "python3 solve.py (tshark)",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "solar-04-shell-breach",
+      "title": "Ракушка Breach",
+      "event": "SolarCTF 2026",
+      "category": "forensic",
+      "points": null,
+      "flag_format": "SOLARCTF{...}",
+      "flag": "SOLARCTF{sh3llb4g_m4nual_pars1ng_is_th3_w4y}",
+      "files": [
+        "files/disk.vhd",
+        "files/solar_forensic.zip"
+      ],
+      "files_note": "образ диска с Windows-артефактами",
+      "local": true,
+      "verify": "python3 solve.py",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "solar-05-neuropet",
+      "title": "Нейропитомец",
+      "event": "SolarCTF 2026",
+      "category": "reverse",
+      "points": null,
+      "flag_format": "SOLARCTF{...}",
+      "flag": "SOLARCTF{FR1d0Mp_Sc4n_p4G3s_in_GamEEE}",
+      "files": [
+        "files/neuropet.ab"
+      ],
+      "files_note": "Android Backup с APK внутри",
+      "local": true,
+      "verify": "python3 solve.py files/neuropet.ab",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "solar-06-ventilator303",
+      "title": "Вентилятор303",
+      "event": "SolarCTF 2026",
+      "category": "misc",
+      "points": null,
+      "flag_format": "SOLARCTF{...}",
+      "flag": "SOLARCTF{YuG0sl4v1a-Galaks1ja-DIY-Z1L0G80Z}",
+      "files": [
+        "files/ventilator303.wav"
+      ],
+      "files_note": "WAV PCM 16 бит моно 44.1 кГц, 168 с",
+      "local": true,
+      "verify": "python3 solve.py",
+      "verify_status": "confirmed"
+    },
+    {
+      "id": "solar-07-last-case",
+      "title": "Последнее дело",
+      "event": "SolarCTF 2026",
+      "category": "misc / reverse",
+      "points": null,
+      "flag_format": "SOLARCTF{...}",
+      "flag": "SOLARCTF{s0l4r_4ray_ds3c_r3s34rch}",
+      "files": [
+        "files/the_last_case.zip",
+        "files/report.pdf",
+        "files/solar.exe"
+      ],
+      "files_note": "PDF-отчёт + Haskell PE64 + архив",
+      "local": true,
+      "verify": "python3 solve.py (S4R2 + frame CRC)",
+      "verify_status": "confirmed (frame/CRC)"
+    },
+    {
+      "id": "solar-09-forens2",
+      "title": "Все легче чем кажется",
+      "event": "SolarCTF 2026",
+      "category": "forensic",
+      "points": null,
+      "flag_format": "SOLARCTF{...}",
+      "flag": "SOLARCTF{NGC_n3v3r_sl33ps_0nl1n3}",
+      "files": [
+        "files/uac-webtestinc-linux-20261014085246.tar.gz"
+      ],
+      "files_note": "UAC-коллекция с Linux-веб-сервера ≈83 МБ",
+      "local": true,
+      "verify": "python3 solve.py (tar + recovered_exe)",
+      "verify_status": "confirmed"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "gis-resetd-oraclebank-rollcipher-satnet-remote",
+      "reason": "чисто удалённые nc-сервисы без локальных файлов (ResetD, OracleBank, RollCipher) — флаг зависит от живой платформы",
+      "flags_seen": "GIS{f56a887a73e53feb6715e6ce23f703bf}, GIS{0049f8d9b290b7dd40e45a6c257b6b62}, GIS{bff1205d9a259c0d6ca9a5429a8e43a2}"
+    },
+    {
+      "id": "gis-web-задания",
+      "reason": "web-задания на удалённой платформе: GlobalView, NetOps, UniPortal, AutoParts, HelpDesk, BillForge, TokenForge SSO, MemoryLeak, SecureLogin, AcmeCorp IntraNet",
+      "flags_seen": "есть, но эксплуатация только на живом сайте"
+    },
+    {
+      "id": "gis-stackforge",
+      "reason": "pwn/VM, локального вложения в папке нет — только удалённый сервис",
+      "flags_seen": "GIS{bc893ae56a0a1c1939da0547c9415c9b}"
+    },
+    {
+      "id": "cyberolymp-nethunt",
+      "reason": "не решён: флаг в дампе не найден (получены 6 пунктов из 7)",
+      "flags_seen": "нет"
+    },
+    {
+      "id": "cyberolymp-edgegate-keyring-fortuna",
+      "reason": "web-задания на удалённом хосте 136.234.71.172",
+      "flags_seen": "OlympPSUTI{test} (заглушка)"
+    },
+    {
+      "id": "liga-baby",
+      "reason": "не решён: разбор Baby.exe (28 MB GUI PE, BAP31-контейнер) не доведён до флага",
+      "flags_seen": "нет"
+    },
+    {
+      "id": "duck/*",
+      "reason": "не входит в тренажёр"
+    },
+    {
+      "id": "hackctf/*, HackCTF-Practice/*",
+      "reason": "не входит в тренажёр (в HackCTF-Practice уже есть свой тренажёр)"
+    },
+    {
+      "id": "bb/*",
+      "reason": "багбаунти: удалённые цели, к локальному тренажёру CTF не относится"
+    },
+    {
+      "id": "fsp/*, knight/*, kasp/*, cyberolymp_finals/*",
+      "reason": "нет исходных материалов и настоящих флагов (в файлах только заглушки KNRTUCTF{test}, SAS{test_flag})"
+    },
+    {
+      "id": "solar-web (Vintage Bank, Коммуналки, Шах и мат, Стекадемия)",
+      "reason": "web-задания на удалённых хостах",
+      "flags_seen": "SOLARCTF{idor_s4fe_d3posit_b0x}, SOLARCTF{W1ldc4rd_DN3_R00m}, SOLARCTF{v4ult_0f_th3_b0ard}"
+    },
+    {
+      "id": "solar-osint (Out of frame, Новый телефон)",
+      "reason": "OSINT: нужен интернет и живой поиск",
+      "flags_seen": "SOLARCTF{5h3_ch053_70_134v3}, SOLARCTF{y_MTC_n0v0e_1its0_yayts0}"
+    },
+    {
+      "id": "solar-Пустота",
+      "reason": "райтап есть, но вложения memory.zip нет в комплекте — задание не из чего запускать",
+      "flags_seen": "SOLARCTF{v01d_l1nuzz_yjs_cv3_buzzw0rd5}"
+    },
+    {
+      "id": "solar-Пропавший архив (lastcrypto)",
+      "reason": "нет файлов задания; флаг известен, но тренировать не на чем",
+      "flags_seen": "SOLARCTF{31a1e6f428f7b196ac1fe4}"
+    },
+    {
+      "id": "solar-dejaheap (Куча дежавю)",
+      "reason": "есть бинарник dejaheap_v10, но флаг не был получен",
+      "flags_seen": "нет"
+    }
+  ]
+}
