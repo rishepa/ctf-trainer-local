@@ -204,6 +204,23 @@
       "verify_status": "confirmed"
     },
     {
+      "id": "olymp-04-portal-db",
+      "title": "Квест с базами данных",
+      "event": "OlympPSUTI CTF",
+      "category": "db/forensics",
+      "points": 100,
+      "flag_format": "OlympPSUTI{...}",
+      "flag": "OlympPSUTI{db_qu3st_m4ster_7k2f}",
+      "files": [
+        "files/portal.db",
+        "files/wordlist.txt"
+      ],
+      "files_note": "SQLite-база портала и словарь паролей",
+      "local": true,
+      "verify": "python3 solve.py",
+      "verify_status": "confirmed"
+    },
+    {
       "id": "liga-01-code-locker",
       "title": "Кодовый замок",
       "event": "CTF Liga",
@@ -462,7 +479,7 @@
       "reason": "багбаунти: удалённые цели, к локальному тренажёру CTF не относится"
     },
     {
-      "id": "fsp/*, knight/*, kasp/*, cyberolymp_finals/*",
+      "id": "fsp/*, knight/*, kasp/*, остальные cyberolymp_finals/*",
       "reason": "нет исходных материалов и настоящих флагов (в файлах только заглушки KNRTUCTF{test}, SAS{test_flag})"
     },
     {
@@ -489,6 +506,30 @@
       "id": "solar-dejaheap (Куча дежавю)",
       "reason": "есть бинарник dejaheap_v10, но флаг не был получен",
       "flags_seen": "нет"
+    },
+    {
+      "id": "olymp-01-axolotl",
+      "reason": "stegano-задача: в PNG и payload найдены только приманки; актуальный флаг не выводится из файлов, нужна приёмка платформой"
+    },
+    {
+      "id": "olymp-02-service-desk-agent",
+      "reason": "reverse/audit без CTF-флага; результат — восстановленный исходник и список дефектов"
+    },
+    {
+      "id": "olymp-03-audit-me",
+      "reason": "code audit без CTF-флага; результат — 16 CWE и исправленный скрипт"
+    },
+    {
+      "id": "olymp-05-shop-sqli",
+      "reason": "web/audit без настоящего флага: в локальной БД только OlympPSUTI{fake_flag}"
+    },
+    {
+      "id": "olymp-06-mini-forum",
+      "reason": "web/audit без CTF-флага; результат — PoC и исправленный app_fixed.py"
+    },
+    {
+      "id": "olymp-07-corporate-portal",
+      "reason": "нужен внешний Docker-образ с sudo и Flask; флаги известны, но локальная проверка требует отдельного стенда"
     }
   ]
 }
