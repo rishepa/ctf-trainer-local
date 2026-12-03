@@ -83,9 +83,9 @@ challenges/<id>/
 | [`gis-07-insider-trace`](challenges/gis-07-insider-trace/) | Insider Trace | GIS CTF | forensic | 100 |
 | [`gis-08-keylog`](challenges/gis-08-keylog/) | Keylog | GIS CTF | forensic | 200 |
 | [`gis-09-radio-transmission`](challenges/gis-09-radio-transmission/) | Перехват: радиопередача | GIS CTF | forensic | 100 |
-| [`cyberolymp-01-secret-vault`](challenges/cyberolymp-01-secret-vault/) | Secret Vault | CyberOlymp (OlympPSUTI) | reverse | 500 |
-| [`cyberolymp-02-far-side`](challenges/cyberolymp-02-far-side/) | Far Side | CyberOlymp (OlympPSUTI) | pwn | 500 |
-| [`cyberolymp-03-http-att4ck`](challenges/cyberolymp-03-http-att4ck/) | HTTP ATT4CK | CyberOlymp (OlympPSUTI) | forensic | 500 |
+| [`cyberolymp-01-secret-vault`](challenges/cyberolymp-01-secret-vault/) | Secret Vault | OlympPSUTI CTF | reverse | 500 |
+| [`cyberolymp-02-far-side`](challenges/cyberolymp-02-far-side/) | Far Side | OlympPSUTI CTF | pwn | 500 |
+| [`cyberolymp-03-http-att4ck`](challenges/cyberolymp-03-http-att4ck/) | HTTP ATT4CK | OlympPSUTI CTF | forensic | 500 |
 | [`olymp-04-portal-db`](challenges/olymp-04-portal-db/) | Квест с базами данных | OlympPSUTI CTF | db/forensics | 100 |
 | [`liga-01-code-locker`](challenges/liga-01-code-locker/) | Кодовый замок | CTF Liga | reverse | 864 |
 | [`egore-01-caesar`](challenges/egore-01-caesar/) | Смена караула | E-Gore CTF | crypto | 100 |

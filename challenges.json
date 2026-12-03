@@ -156,7 +156,7 @@
     {
       "id": "cyberolymp-01-secret-vault",
       "title": "Secret Vault",
-      "event": "CyberOlymp (OlympPSUTI)",
+      "event": "OlympPSUTI CTF",
       "category": "reverse",
       "points": 500,
       "flag_format": "flag{}",
@@ -172,7 +172,7 @@
     {
       "id": "cyberolymp-02-far-side",
       "title": "Far Side",
-      "event": "CyberOlymp (OlympPSUTI)",
+      "event": "OlympPSUTI CTF",
       "category": "pwn",
       "points": 500,
       "flag_format": "OlympPSUTI{}",
@@ -190,7 +190,7 @@
     {
       "id": "cyberolymp-03-http-att4ck",
       "title": "HTTP ATT4CK",
-      "event": "CyberOlymp (OlympPSUTI)",
+      "event": "OlympPSUTI CTF",
       "category": "forensic",
       "points": 500,
       "flag_format": "psutictf{}",
