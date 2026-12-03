@@ -654,14 +654,6 @@ async function showAbout() {
   let about = { html: '' };
   try { about = await api('/api/about'); } catch (_) { /* ignore */ }
   const { total, solved, events } = computeStats();
-  const excluded = (S.excluded || []).map((e) => `
-    <div class="card" style="margin:10px 0">
-      <div class="card-body" style="padding:12px 16px">
-        <div style="color:var(--text);font-size:13.5px;font-weight:550">${esc(e.id)}</div>
-        <div style="color:var(--muted);font-size:12.5px;margin-top:3px">${esc(e.reason || '')}</div>
-        ${e.flags_seen ? `<div style="color:#5f6a85;font-size:11.5px;margin-top:3px;font-family:var(--mono)">${esc(e.flags_seen)}</div>` : ''}
-      </div>
-    </div>`).join('');
 
   $('#content').innerHTML = `<div class="content-inner">
     <div class="ch-head">
@@ -670,7 +662,6 @@ async function showAbout() {
         <div class="stat-card"><div class="n">${total}</div><div class="t">заданий в каталоге</div></div>
         <div class="stat-card"><div class="n">${solved}</div><div class="t">решено</div></div>
         <div class="stat-card"><div class="n">${Object.keys(events).length}</div><div class="t">событий / CTF</div></div>
-        <div class="stat-card"><div class="n">${(S.excluded || []).length}</div><div class="t">исключено (с причинами)</div></div>
       </div>
       <div class="badges" style="margin:8px 0 4px">
         ${Object.entries(events).map(([ev, st]) =>
@@ -678,6 +669,5 @@ async function showAbout() {
       </div>
     </div>
     <div class="md">${about.html}</div>
-    ${excluded ? `<h2 style="margin-top:30px">Что не вошло и почему</h2>${excluded}` : ''}
   </div>`;
 }
