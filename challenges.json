@@ -338,7 +338,7 @@
       "title": "Нулевой отчёт / Zero Report",
       "event": "SolarCTF 2026",
       "category": "crypto",
-      "points": null,
+      "points": 300,
       "flag_format": "SOLARCTF{...}",
       "flag": "SOLARCTF{y0u_h4sh3d_th3_wr0ng_th1ng}",
       "files": [
@@ -356,7 +356,7 @@
       "title": "PBX-саботаж",
       "event": "SolarCTF 2026",
       "category": "forensic",
-      "points": null,
+      "points": 500,
       "flag_format": "SOLARCTF{...}",
       "flag": "SOLARCTF{v0ip_c4ll_1nt3rc3pt3d}",
       "files": [
@@ -373,7 +373,7 @@
       "title": "Ракушка Breach",
       "event": "SolarCTF 2026",
       "category": "forensic",
-      "points": null,
+      "points": 400,
       "flag_format": "SOLARCTF{...}",
       "flag": "SOLARCTF{sh3llb4g_m4nual_pars1ng_is_th3_w4y}",
       "files": [
@@ -390,7 +390,7 @@
       "title": "Нейропитомец",
       "event": "SolarCTF 2026",
       "category": "reverse",
-      "points": null,
+      "points": 500,
       "flag_format": "SOLARCTF{...}",
       "flag": "SOLARCTF{FR1d0Mp_Sc4n_p4G3s_in_GamEEE}",
       "files": [
@@ -406,7 +406,7 @@
       "title": "Вентилятор303",
       "event": "SolarCTF 2026",
       "category": "misc",
-      "points": null,
+      "points": 400,
       "flag_format": "SOLARCTF{...}",
       "flag": "SOLARCTF{YuG0sl4v1a-Galaks1ja-DIY-Z1L0G80Z}",
       "files": [
@@ -422,7 +422,7 @@
       "title": "Последнее дело",
       "event": "SolarCTF 2026",
       "category": "misc / reverse",
-      "points": null,
+      "points": 600,
       "flag_format": "SOLARCTF{...}",
       "flag": "SOLARCTF{s0l4r_4ray_ds3c_r3s34rch}",
       "files": [
@@ -440,7 +440,7 @@
       "title": "Все легче чем кажется",
       "event": "SolarCTF 2026",
       "category": "forensic",
-      "points": null,
+      "points": 500,
       "flag_format": "SOLARCTF{...}",
       "flag": "SOLARCTF{NGC_n3v3r_sl33ps_0nl1n3}",
       "files": [

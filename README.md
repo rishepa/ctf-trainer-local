@@ -94,13 +94,13 @@ challenges/<id>/
 | [`egore-04-aes-ecb`](challenges/egore-04-aes-ecb/) | Близнецы | E-Gore CTF | crypto | 150 |
 | [`egore-05-rsa-fermat`](challenges/egore-05-rsa-fermat/) | Ведомость, которую лучше не видеть | E-Gore CTF | crypto | 200 |
 | [`solar-01-lockpick`](challenges/solar-01-lockpick/) | Локик / Lockpick | SolarCTF 2026 | reverse / hardware | 100 |
-| [`solar-02-zero-report`](challenges/solar-02-zero-report/) | Нулевой отчёт / Zero Report | SolarCTF 2026 | crypto | — |
-| [`solar-03-pbx-sabotage`](challenges/solar-03-pbx-sabotage/) | PBX-саботаж | SolarCTF 2026 | forensic | — |
-| [`solar-04-shell-breach`](challenges/solar-04-shell-breach/) | Ракушка Breach | SolarCTF 2026 | forensic | — |
-| [`solar-05-neuropet`](challenges/solar-05-neuropet/) | Нейропитомец | SolarCTF 2026 | reverse | — |
-| [`solar-06-ventilator303`](challenges/solar-06-ventilator303/) | Вентилятор303 | SolarCTF 2026 | misc | — |
-| [`solar-07-last-case`](challenges/solar-07-last-case/) | Последнее дело | SolarCTF 2026 | misc / reverse | — |
-| [`solar-09-forens2`](challenges/solar-09-forens2/) | Все легче чем кажется | SolarCTF 2026 | forensic | — |
+| [`solar-02-zero-report`](challenges/solar-02-zero-report/) | Нулевой отчёт / Zero Report | SolarCTF 2026 | crypto | 300 |
+| [`solar-03-pbx-sabotage`](challenges/solar-03-pbx-sabotage/) | PBX-саботаж | SolarCTF 2026 | forensic | 500 |
+| [`solar-04-shell-breach`](challenges/solar-04-shell-breach/) | Ракушка Breach | SolarCTF 2026 | forensic | 400 |
+| [`solar-05-neuropet`](challenges/solar-05-neuropet/) | Нейропитомец | SolarCTF 2026 | reverse | 500 |
+| [`solar-06-ventilator303`](challenges/solar-06-ventilator303/) | Вентилятор303 | SolarCTF 2026 | misc | 400 |
+| [`solar-07-last-case`](challenges/solar-07-last-case/) | Последнее дело | SolarCTF 2026 | misc / reverse | 600 |
+| [`solar-09-forens2`](challenges/solar-09-forens2/) | Все легче чем кажется | SolarCTF 2026 | forensic | 500 |
 
 ---
 
