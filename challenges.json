@@ -301,6 +301,23 @@
       "verify_status": "confirmed"
     },
     {
+      "id": "egore-05-rsa-fermat",
+      "title": "Ведомость, которую лучше не видеть",
+      "event": "E-Gore CTF",
+      "category": "crypto",
+      "points": 200,
+      "flag_format": "CTF{...}",
+      "flag": "CTF{fermat_attack_works}",
+      "files": [
+        "files/task.json",
+        "files/vedomost.enc"
+      ],
+      "files_note": "RSA с близкими p и q, факторизация Ферма",
+      "local": true,
+      "verify": "python3 solve.py",
+      "verify_status": "confirmed"
+    },
+    {
       "id": "solar-01-lockpick",
       "title": "Локик / Lockpick",
       "event": "SolarCTF 2026",

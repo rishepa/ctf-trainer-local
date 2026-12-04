@@ -2,7 +2,7 @@
 
 Сборник CTF-заданий, которые можно решать офлайн: rev, crypto, pwn, forensic, misc.
 У каждого задания есть условие без спойлеров, файлы, райтап и флаг.
-Заданий: **26**.
+Заданий: **27**.
 
 ---
 
@@ -92,6 +92,7 @@ challenges/<id>/
 | [`egore-02-vigenere`](challenges/egore-02-vigenere/) | Три ключа | E-Gore CTF | crypto | 200 |
 | [`egore-03-des`](challenges/egore-03-des/) | Укороченный DES | E-Gore CTF | crypto | 300 |
 | [`egore-04-aes-ecb`](challenges/egore-04-aes-ecb/) | Близнецы | E-Gore CTF | crypto | 150 |
+| [`egore-05-rsa-fermat`](challenges/egore-05-rsa-fermat/) | Ведомость, которую лучше не видеть | E-Gore CTF | crypto | 200 |
 | [`solar-01-lockpick`](challenges/solar-01-lockpick/) | Локик / Lockpick | SolarCTF 2026 | reverse / hardware | 100 |
 | [`solar-02-zero-report`](challenges/solar-02-zero-report/) | Нулевой отчёт / Zero Report | SolarCTF 2026 | crypto | — |
 | [`solar-03-pbx-sabotage`](challenges/solar-03-pbx-sabotage/) | PBX-саботаж | SolarCTF 2026 | forensic | — |

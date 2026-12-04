@@ -179,7 +179,7 @@ EOF
       chk "$id" "${out:-}"
       ;;
 
-    egore-01-caesar|egore-02-vigenere|egore-03-des|egore-04-aes-ecb)
+    egore-01-caesar|egore-02-vigenere|egore-03-des|egore-04-aes-ecb|egore-05-rsa-fermat)
       out=$(cd "$dir" && timeout 60 python3 solve.py 2>/dev/null | grep -o 'CTF{[^}]*}' | tail -1)
       chk "$id" "${out:-}"
       ;;
